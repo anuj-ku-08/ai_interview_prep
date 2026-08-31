@@ -3,6 +3,8 @@ const cookieParser = require("cookie-parser");
 const cors = require("cors");
 
 const app = express();
+// Required on Railway so Express recognizes HTTPS requests behind proxies
+app.set("trust proxy", 1);
 
 // Middleware
 app.use(express.json());
