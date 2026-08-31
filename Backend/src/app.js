@@ -11,6 +11,8 @@ app.use(cookieParser());
 // Robust CORS configuration (handles local dev + Railway domain cleanly)
 const allowedOrigins = [
   "http://localhost:5173",
+  "https://ai-interview-prep-gamma-smoky.vercel.app",
+  "https://ai-interview-prep-anuj-ku-08.vercel.app",
   process.env.FRONTEND_URL ? process.env.FRONTEND_URL.replace(/\/$/, "") : null
 ].filter(Boolean);
 
