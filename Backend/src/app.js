@@ -10,13 +10,18 @@ app.set("trust proxy", 1);
 app.use(express.json());
 app.use(cookieParser());
 
-// Robust CORS configuration (handles local dev + Railway domain cleanly)
+// Keep deployed origins explicit; FRONTEND_URL may contain comma-separated Vercel URLs.
+const configuredFrontendOrigins = (process.env.FRONTEND_URL || "")
+  .split(",")
+  .map((origin) => origin.trim().replace(/\/$/, ""))
+  .filter(Boolean);
+
 const allowedOrigins = [
   "http://localhost:5173",
   "https://ai-interview-prep-gamma-smoky.vercel.app",
   "https://ai-interview-prep-anuj-ku-08.vercel.app",
-  process.env.FRONTEND_URL ? process.env.FRONTEND_URL.replace(/\/$/, "") : null
-].filter(Boolean);
+  ...configuredFrontendOrigins
+];
 
 app.use(
   cors({
@@ -24,9 +29,7 @@ app.use(
       // Allow requests with no origin (Postman/mobile)
       if (!origin) return callback(null, true);
 
-      const isAllowed =
-        allowedOrigins.includes(origin) ||
-        (origin.endsWith(".vercel.app") && origin.includes("your-project-name"));
+      const isAllowed = allowedOrigins.includes(origin);
 
       if (isAllowed) {
         return callback(null, true);

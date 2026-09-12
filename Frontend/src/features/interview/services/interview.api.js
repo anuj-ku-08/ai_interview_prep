@@ -1,7 +1,11 @@
 import axios from "axios";
 
+const apiBaseURL = (import.meta.env.VITE_API_URL || "https://aiinterviewprep-production-c5dd.up.railway.app")
+    .trim()
+    .replace(/\/$/, "");
+
 const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || "http://localhost:8080",
+    baseURL: apiBaseURL,
     withCredentials: true,
 })
 
